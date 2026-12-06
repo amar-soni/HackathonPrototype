@@ -1,69 +1,69 @@
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/SF-Pro-Rounded-Thin.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/SF-Pro-Rounded-Thin.otf") format("opentype");
   font-weight: 100;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/SF-Pro-Rounded-Ultralight.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/SF-Pro-Rounded-Ultralight.otf") format("opentype");
   font-weight: 200;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/SF-Pro-Rounded-Light.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/SF-Pro-Rounded-Light.otf") format("opentype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/sf-pro-rounded-regular.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/sf-pro-rounded-regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/sf-pro-rounded-medium.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/sf-pro-rounded-medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/sf-pro-rounded-semibold.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/sf-pro-rounded-semibold.otf") format("opentype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/sf-pro-rounded-bold.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/sf-pro-rounded-bold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Rounded';
-  src: url('/fonts/SF-Pro-Rounded-Heavy.otf') format('opentype');
+  font-family: "SF Pro Rounded";
+  src: url("/fonts/SF-Pro-Rounded-Heavy.otf") format("opentype");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  font-family: 'SF Pro Rounded', sans-serif;
+  font-family: "SF Pro Rounded", sans-serif;
   font-synthesis: none;
   color-scheme: light;
   --page-bg: #f3f6fa;
@@ -111,10 +111,12 @@ button {
   min-height: 100vh;
   color: var(--text);
   background: var(--page-bg);
-  transition: color 160ms ease, background-color 160ms ease;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
 }
 
-.app-shell[data-theme='dark'] {
+.app-shell[data-theme="dark"] {
   color-scheme: dark;
   --page-bg: #152233;
   --surface: #000000;
@@ -241,13 +243,13 @@ button {
   box-shadow: var(--card-shadow);
 }
 
-.app-shell[data-theme='dark'] .workspace-head {
+.app-shell[data-theme="dark"] .workspace-head {
   color: #ffffff;
   background: var(--selected);
 }
 
-.app-shell[data-theme='dark'] .workspace-head p,
-.app-shell[data-theme='dark'] .workspace-head .eyebrow {
+.app-shell[data-theme="dark"] .workspace-head p,
+.app-shell[data-theme="dark"] .workspace-head .eyebrow {
   color: rgba(255, 255, 255, 0.82);
 }
 
@@ -506,7 +508,7 @@ button {
 }
 
 .inspector h2::before {
-  content: 'Selected Parcel\A';
+  content: "Selected Parcel\A";
   display: block;
   margin-bottom: 3px;
   color: var(--text-muted);
@@ -1360,7 +1362,6 @@ button {
   .auth-card {
     padding: 28px 24px;
   }
-
 }
 
 @media (max-width: 560px) {
@@ -1528,5 +1529,97 @@ button {
 
   .role-card {
     min-height: 95px;
+  }
+}
+
+/* ===== RESPONSIVE FIXES ===== */
+
+@media (min-width: 821px) and (max-width: 1080px) {
+  .dashboard-shell > main {
+    padding: 18px;
+  }
+
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inspector {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .map-panel,
+  .map {
+    min-height: 420px;
+  }
+
+  .workspace-head {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .head-meta {
+    flex-wrap: wrap;
+  }
+
+  .metric {
+    min-width: 110px;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE FIX ===== */
+
+@media (max-width: 560px) {
+  .dashboard-shell > main {
+    padding: 10px;
+    min-width: 0;
+  }
+
+  .workspace-head {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .head-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .metric {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .primary {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+
+  .main-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .map-panel,
+  .map {
+    width: 100%;
+    min-width: 0;
+    min-height: 360px;
+  }
+
+  .inspector {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-footer {
+    flex-wrap: wrap;
   }
 }
